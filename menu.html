@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín UTP - Menú del Día y Programación Semanal</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Hoja de Estilos Principal -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Servicio de almuerzo disponible desde las 12:00 PM hasta agotar stock</span>
+            </div>
+            <div class="top-bar-item">
+                <span class="top-bar-badge"><i class="fa-solid fa-check-double"></i> Platos frescos preparados hoy</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon-wrapper">
+                        <img src="img/icon.png" alt="Logo Cafetín UTP">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Cafetín UTP</h1>
+                        <span class="logo-tagline">Comunidad Universitaria</span>
+                    </div>
+                </a>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                        <li><a href="menu.html" class="nav-link active"><i class="fa-solid fa-utensils"></i> Menú del Día</a></li>
+                        <li><a href="platos.html" class="nav-link"><i class="fa-solid fa-bowl-food"></i> A la Carta</a></li>
+                        <li><a href="contacto.html" class="nav-link"><i class="fa-solid fa-envelope-open-text"></i> Contacto / Pedidos</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="contacto.html" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-bookmark"></i> Separar Almuerzo
+                    </a>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner de la Página -->
+    <section class="menu-page-header">
+        <div class="container">
+            <span class="badge-tag" style="background: rgba(255,255,255,0.2); color: white; border: none; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-calendar-check"></i> Programación Semanal
+            </span>
+            <h1>Menú Ejecutivo Universitario</h1>
+            <p>Disfruta cada día de un almuerzo balanceado, rico y con ingredientes de primera calidad para recargar energías entre clases.</p>
+            <div>
+                <span class="menu-combo-badge">
+                    <i class="fa-solid fa-certificate"></i> Todo menú incluye: Entrada + Segundo Opcional + Refresco del Día
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+
+        <!-- Tabla Semanal para Desktop y Tablets -->
+        <div class="table-wrapper">
+            <table class="menu-table">
+                <thead>
+                    <tr>
+                        <th style="width: 13%;"><i class="fa-solid fa-calendar-day"></i> Día</th>
+                        <th style="width: 27%;"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1)</th>
+                        <th style="width: 38%;"><i class="fa-solid fa-plate-wheat"></i> Platos de Fondo Opcionales</th>
+                        <th style="width: 12%;"><i class="fa-solid fa-glass-water"></i> Refresco</th>
+                        <th style="width: 10%;"><i class="fa-solid fa-tag"></i> Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- LUNES -->
+                    <tr>
+                        <td>
+                            <div class="day-cell">
+                                <span class="day-badge-dot"></span>
+                                <span>Lunes</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/sopa.jpg" alt="Sopa de verduras" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 1</span>
+                                        <span class="dish-text">Sopa de verduras casera</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/tequeños.jpg" alt="Tequeños con salsa" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 2</span>
+                                        <span class="dish-text">Tequeños con crema</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/lentejas.jpg" alt="Lentejas con pescado" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo A</span>
+                                        <span class="dish-text">Lentejas con pescado frito y arroz</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/seco.jpg" alt="Seco de pollo" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo B</span>
+                                        <span class="dish-text">Seco de pollo norteño con frejoles</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-option">
+                                <img src="img/menu/chicha.jpg" alt="Chicha morada" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Chicha morada</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <span class="table-price-tag">S/ 11.00</span>
+                        </td>
+                    </tr>
+
+                    <!-- MARTES -->
+                    <tr>
+                        <td>
+                            <div class="day-cell">
+                                <span class="day-badge-dot"></span>
+                                <span>Martes</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/crema-zapallo.jpg" alt="Crema de zapallo" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 1</span>
+                                        <span class="dish-text">Crema de zapallo con crutones</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/papa-huancaina.jpg" alt="Papa a la huancaína" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 2</span>
+                                        <span class="dish-text">Papa a la huancaína clásica</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/arroz-chaufa-pollo.jpg" alt="Arroz chaufa" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo A</span>
+                                        <span class="dish-text">Arroz chaufa de pollo al wok</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/pollo-pure.jpg" alt="Pollo con puré" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo B</span>
+                                        <span class="dish-text">Pollo al horno con puré de papa</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-option">
+                                <img src="img/menu/cebada.jpg" alt="Cebada fría" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Cebada helada</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <span class="table-price-tag">S/ 11.00</span>
+                        </td>
+                    </tr>
+
+                    <!-- MIÉRCOLES -->
+                    <tr>
+                        <td>
+                            <div class="day-cell">
+                                <span class="day-badge-dot"></span>
+                                <span>Miércoles</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/dieta.jpg" alt="Dieta de pollo" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 1</span>
+                                        <span class="dish-text">Dieta de pollo ligera</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/ensalada.jpg" alt="Ensalada fresca" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 2</span>
+                                        <span class="dish-text">Ensalada fresca de la casa</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/aji.jpg" alt="Ají de gallina" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo A</span>
+                                        <span class="dish-text">Ají de gallina criollo con arroz</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/estofado.jpg" alt="Estofado de res" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo B</span>
+                                        <span class="dish-text">Estofado de res con papas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-option">
+                                <img src="img/menu/maracuya.jpg" alt="Maracuyá" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Maracuyá natural</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <span class="table-price-tag">S/ 11.00</span>
+                        </td>
+                    </tr>
+
+                    <!-- JUEVES -->
+                    <tr>
+                        <td>
+                            <div class="day-cell">
+                                <span class="day-badge-dot"></span>
+                                <span>Jueves</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/sopa-criolla.jpg" alt="Sopa criolla" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 1</span>
+                                        <span class="dish-text">Sopa criolla especial</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/causa.jpg" alt="Causa rellena" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 2</span>
+                                        <span class="dish-text">Causa limeña de pollo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/tallarines.jpg" alt="Tallarines rojos" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo A</span>
+                                        <span class="dish-text">Tallarines rojos con pollo</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/milanesa.jpg" alt="Milanesa" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo B</span>
+                                        <span class="dish-text">Milanesa con papas doradas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-option">
+                                <img src="img/menu/emoliente.jpg" alt="Emoliente helado" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Emoliente helado</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <span class="table-price-tag">S/ 11.00</span>
+                        </td>
+                    </tr>
+
+                    <!-- VIERNES -->
+                    <tr>
+                        <td>
+                            <div class="day-cell">
+                                <span class="day-badge-dot"></span>
+                                <span>Viernes</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/chupe.jpg" alt="Chupe de pescado" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 1</span>
+                                        <span class="dish-text">Chupe de pescado casero</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/papa-rellena.jpg" alt="Papa rellena" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Opción 2</span>
+                                        <span class="dish-text">Papa rellena con sarsa criolla</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-group">
+                                <div class="dish-option">
+                                    <img src="img/menu/arroz-mariscos.jpg" alt="Arroz con mariscos" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo A</span>
+                                        <span class="dish-text">Arroz con mariscos especial</span>
+                                    </div>
+                                </div>
+                                <div class="dish-option">
+                                    <img src="img/menu/lomo-saltado.jpg" alt="Lomo saltado" class="dish-thumb">
+                                    <div class="dish-option-info">
+                                        <span class="category-tag">Fondo B</span>
+                                        <span class="dish-text">Lomo saltado criollo con papas</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="dish-option">
+                                <img src="img/menu/limonada.jpg" alt="Limonada" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Limonada refrescante</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <span class="table-price-tag">S/ 12.00</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Vista de Tarjetas Adaptadas para Móviles (< 768px) -->
+        <div class="mobile-menu-cards">
+            <!-- Lunes Card -->
+            <article class="day-card">
+                <div class="day-card-header">
+                    <span class="day-card-title"><i class="fa-solid fa-calendar-day"></i> Lunes</span>
+                    <span class="table-price-tag" style="background: white; color: var(--primary);">S/ 11.00</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/sopa.jpg" alt="Sopa de verduras" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Sopa de verduras casera</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/tequeños.jpg" alt="Tequeños" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Tequeños con salsa golf</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-plate-wheat"></i> Plato de Fondo (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/lentejas.jpg" alt="Lentejas" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Lentejas con pescado frito</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/seco.jpg" alt="Seco de pollo" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Seco de pollo a la norteña</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-glass-water"></i> Bebida:</span>
+                        <div class="dish-option">
+                            <img src="img/menu/chicha.jpg" alt="Chicha" class="dish-thumb">
+                            <div class="dish-option-info">
+                                <span class="dish-text">Chicha morada natural</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Martes Card -->
+            <article class="day-card">
+                <div class="day-card-header">
+                    <span class="day-card-title"><i class="fa-solid fa-calendar-day"></i> Martes</span>
+                    <span class="table-price-tag" style="background: white; color: var(--primary);">S/ 11.00</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/crema-zapallo.jpg" alt="Crema de zapallo" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Crema de zapallo con crutones</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/papa-huancaina.jpg" alt="Papa a la huancaina" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Papa a la huancaína clásica</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-plate-wheat"></i> Plato de Fondo (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/arroz-chaufa-pollo.jpg" alt="Chaufa" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Arroz chaufa de pollo al wok</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/pollo-pure.jpg" alt="Pollo con puré" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Pollo al horno con puré de papa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-glass-water"></i> Bebida:</span>
+                        <div class="dish-option">
+                            <img src="img/menu/cebada.jpg" alt="Cebada" class="dish-thumb">
+                            <div class="dish-option-info">
+                                <span class="dish-text">Cebada helada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Miércoles Card -->
+            <article class="day-card">
+                <div class="day-card-header">
+                    <span class="day-card-title"><i class="fa-solid fa-calendar-day"></i> Miércoles</span>
+                    <span class="table-price-tag" style="background: white; color: var(--primary);">S/ 11.00</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/dieta.jpg" alt="Dieta" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Dieta de pollo ligera</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/ensalada.jpg" alt="Ensalada" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Ensalada fresca de la casa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-plate-wheat"></i> Plato de Fondo (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/aji.jpg" alt="Ají de gallina" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Ají de gallina criollo con arroz</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/estofado.jpg" alt="Estofado" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Estofado de res con papas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-glass-water"></i> Bebida:</span>
+                        <div class="dish-option">
+                            <img src="img/menu/maracuya.jpg" alt="Maracuyá" class="dish-thumb">
+                            <div class="dish-option-info">
+                                <span class="dish-text">Jugo de maracuyá natural</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Jueves Card -->
+            <article class="day-card">
+                <div class="day-card-header">
+                    <span class="day-card-title"><i class="fa-solid fa-calendar-day"></i> Jueves</span>
+                    <span class="table-price-tag" style="background: white; color: var(--primary);">S/ 11.00</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/sopa-criolla.jpg" alt="Sopa criolla" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Sopa criolla especial</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/causa.jpg" alt="Causa" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Causa limeña de pollo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-plate-wheat"></i> Plato de Fondo (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/tallarines.jpg" alt="Tallarines" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Tallarines rojos con pollo</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/milanesa.jpg" alt="Milanesa" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Milanesa con papas doradas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-glass-water"></i> Bebida:</span>
+                        <div class="dish-option">
+                            <img src="img/menu/emoliente.jpg" alt="Emoliente" class="dish-thumb">
+                            <div class="dish-option-info">
+                                <span class="dish-text">Emoliente helado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Viernes Card -->
+            <article class="day-card">
+                <div class="day-card-header">
+                    <span class="day-card-title"><i class="fa-solid fa-calendar-day"></i> Viernes</span>
+                    <span class="table-price-tag" style="background: white; color: var(--primary);">S/ 12.00</span>
+                </div>
+                <div class="day-card-body">
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-bowl-rice"></i> Entrada (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/chupe.jpg" alt="Chupe" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Chupe de pescado casero</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/papa-rellena.jpg" alt="Papa rellena" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Papa rellena con sarsa criolla</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-plate-wheat"></i> Plato de Fondo (Elige 1):</span>
+                        <div class="dish-group">
+                            <div class="dish-option">
+                                <img src="img/menu/arroz-mariscos.jpg" alt="Arroz con mariscos" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Arroz con mariscos especial</span>
+                                </div>
+                            </div>
+                            <div class="dish-option">
+                                <img src="img/menu/lomo-saltado.jpg" alt="Lomo saltado" class="dish-thumb">
+                                <div class="dish-option-info">
+                                    <span class="dish-text">Lomo saltado criollo con papas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card-section">
+                        <span class="day-card-section-label"><i class="fa-solid fa-glass-water"></i> Bebida:</span>
+                        <div class="dish-option">
+                            <img src="img/menu/limonada.jpg" alt="Limonada" class="dish-thumb">
+                            <div class="dish-option-info">
+                                <span class="dish-text">Limonada refrescante</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Notas e Información Importante del Servicio -->
+        <div class="features-grid" style="margin-bottom: 4rem;">
+            <div class="feature-card">
+                <div class="feature-icon-box" style="background-color: var(--accent-light); color: var(--accent-dark);">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <h3 class="feature-title">Horario de Almuerzos</h3>
+                <p class="feature-text">Los menús ejecutivos se sirven de 12:00 PM a 3:30 PM de Lunes a Viernes. Te recomendamos reservar antes de las 11:00 AM para asegurar tu plato de preferencia.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-box" style="background-color: var(--primary-light); color: var(--primary);">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <h3 class="feature-title">Opciones Flexibles</h3>
+                <p class="feature-text">¿Prefieres ensalada en lugar de sopa? ¿O medio arroz y más ensalada? Puedes solicitar pequeños cambios a tu plato al momento de pedir sin costo adicional.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-box" style="background-color: #ecfdf5; color: #10b981;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h3 class="feature-title">Reservas Grupales</h3>
+                <p class="feature-text">Para delegaciones estudiantiles, talleres, laboratorios o docentes, puedes apartar múltiples almuerzos a través de nuestro formulario de contacto o WhatsApp.</p>
+            </div>
+        </div>
+
+        <!-- Banner de acción -->
+        <div class="cta-banner" style="margin-top: 0;">
+            <div class="cta-content">
+                <h2>¿Deseas apartar tu menú del día?</h2>
+                <p>Escríbenos o envía tu formulario de solicitud antes de salir de clases y tu almuerzo estará listo cuando llegues.</p>
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-accent btn-lg">
+                        <i class="fa-solid fa-calendar-plus"></i> Reservar Mi Menú Ahora
+                    </a>
+                    <a href="platos.html" class="btn btn-outline btn-lg" style="color: white; border-color: white;">
+                        <i class="fa-solid fa-bowl-food"></i> Ver Platos a la Carta
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-about">
+                        <div class="logo" style="margin-bottom: 1rem;">
+                            <div class="logo-icon-wrapper">
+                                <img src="img/icon.png" alt="Logo Cafetín UTP">
+                            </div>
+                            <div class="logo-text">
+                                <h1 style="color: white; font-size: 1.25rem;">Cafetín UTP</h1>
+                                <span class="logo-tagline" style="color: #94a3b8;">Servicios Universitarios</span>
+                            </div>
+                        </div>
+                        <p>Plataforma informativa para la difusión diaria de menús y platos del cafetín institucional para la comunidad universitaria de la UTP.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Navegación</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+                            <li><a href="menu.html"><i class="fa-solid fa-chevron-right"></i> Menú del Día</a></li>
+                            <li><a href="platos.html"><i class="fa-solid fa-chevron-right"></i> Platos a la Carta</a></li>
+                            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto y Reservas</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Horarios</h4>
+                        <div class="footer-contact-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong>Lunes a Viernes</strong>
+                                <p style="margin: 0; font-size: 0.85rem;">8:00 AM - 8:30 PM</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong>Sábados</strong>
+                                <p style="margin: 0; font-size: 0.85rem;">8:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Contacto Rápido</h4>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Campus Filial | Pabellón Central</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Atención por WhatsApp para pedidos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Cafetín UTP - Proyecto de Ingeniería de Sistemas e Informática.</p>
+                <p>Desarrollado con estándares web modernos y diseño responsive.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Principal -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín UTP - Tu comida universitaria al instante</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Hoja de Estilos Principal -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Barra Superior de Avisos -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Menú del día publicado de Lunes a Viernes a las 8:00 AM</span>
+            </div>
+            <div class="top-bar-item">
+                <span class="top-bar-badge"><i class="fa-solid fa-clock"></i> Horario: 8:00 AM - 8:30 PM</span>
+                <span style="opacity: 0.7; margin-left: 0.5rem;"><i class="fa-solid fa-location-dot"></i> Campus Filial</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado / Navegación -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon-wrapper">
+                        <img src="img/icon.png" alt="Logo Cafetín UTP">
+                    </div>
+                    <div class="logo-text">
+                        <h1>Cafetín UTP</h1>
+                        <span class="logo-tagline">Comunidad Universitaria</span>
+                    </div>
+                </a>
+
+                <nav>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                        <li><a href="menu.html" class="nav-link"><i class="fa-solid fa-utensils"></i> Menú del Día</a></li>
+                        <li><a href="platos.html" class="nav-link"><i class="fa-solid fa-bowl-food"></i> A la Carta</a></li>
+                        <li><a href="contacto.html" class="nav-link"><i class="fa-solid fa-envelope-open-text"></i> Contacto / Pedidos</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="menu.html" class="btn btn-primary btn-sm btn-icon-pulse">
+                        <i class="fa-solid fa-fire"></i> Ver Menú de Hoy
+                    </a>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="hero-badge-container">
+                            <span class="badge-tag">
+                                <i class="fa-solid fa-graduation-cap"></i> Servicios Universitarios UTP
+                            </span>
+                        </div>
+                        <h2 class="hero-title">
+                            ¡Tu comida universitaria al <span class="highlight">alcance de un clic!</span>
+                        </h2>
+                        <p class="hero-description">
+                            Olvídate de buscar el menú diario en capturas de WhatsApp que se pierden en el chat. Consulta en tiempo real las opciones disponibles, precios transparentes y combos diseñados para estudiantes y docentes.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="menu.html" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-utensils"></i> Ver Menú de Hoy
+                            </a>
+                            <a href="platos.html" class="btn btn-outline btn-lg">
+                                <i class="fa-solid fa-bowl-food"></i> Platos a la Carta
+                            </a>
+                        </div>
+                        <div class="hero-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i> Menú completo desde S/ 11.00
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i> Aceptamos Yape, Plin y Tarjeta
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-circle-check"></i> Sin colas ni demoras
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-media-wrapper">
+                        <div class="hero-image-frame">
+                            <img src="img/cafetin.jpg" alt="Instalaciones del Cafetín UTP">
+                        </div>
+                        <!-- Badges flotantes interactivos -->
+                        <div class="floating-card floating-card-1">
+                            <div class="floating-icon accent">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div>
+                                <div class="floating-text-title">Menú Ejecutivo</div>
+                                <div class="floating-text-subtitle">Entrada + Segundo + Bebida</div>
+                            </div>
+                        </div>
+
+                        <div class="floating-card floating-card-2">
+                            <div class="floating-icon primary">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <div class="floating-text-title">4.9 / 5.0 Estudiantil</div>
+                                <div class="floating-text-subtitle">+500 pedidos diarios</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Franja de Estadísticas Rápidas -->
+        <section class="stats-band">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Opciones diarias de platos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-tag"></i></div>
+                        <div class="stat-number">S/ 11.00</div>
+                        <div class="stat-label">Precio accesible universitario</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="stat-number">30 min</div>
+                        <div class="stat-label">Ahorro de tiempo en recesos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Sazón casera y fresca</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ¿Por qué usar nuestra plataforma? (Features Grid) -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Ventajas para el estudiante</span>
+                    <h2 class="section-title">¿Por qué usar nuestra plataforma web?</h2>
+                    <p class="section-subtitle">Diseñado por y para estudiantes de la UTP para optimizar tus tiempos entre clases y laboratorios.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Actualizaciones Rápidas</h3>
+                        <p class="feature-text">El menú del día se publica puntualmente cada mañana para que organices tu almuerzo antes de tu primera clase.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h3 class="feature-title">Transparencia Total</h3>
+                        <p class="feature-text">Consulta los precios, entradas y platos de fondo sin sorpresas antes de dirigirte al cafetín en hora punta.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="feature-title">Cero Saturación</h3>
+                        <p class="feature-text">Se acabaron las capturas borrosas y los audios en grupos masivos de WhatsApp. Toda la información en un solo lugar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Horarios y Ubicación en el Campus -->
+        <section class="container" style="margin-bottom: 4rem;">
+            <div class="section-header">
+                <span class="section-tag">Información operativa</span>
+                <h2 class="section-title">Horarios y Atención en Campus</h2>
+                <p class="section-subtitle">Te esperamos durante toda tu jornada académica con la mejor atención y platos recién preparados.</p>
+            </div>
+
+            <div class="info-section-grid">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h3 class="info-card-title">Horario del Cafetín</h3>
+                            <span class="status-badge status-open"><i class="fa-solid fa-circle"></i> Abierto según turno</span>
+                        </div>
+                    </div>
+                    <ul class="schedule-list">
+                        <li class="schedule-item">
+                            <span class="schedule-day"><i class="fa-regular fa-calendar-check"></i> Lunes a Viernes</span>
+                            <span class="schedule-time">8:00 AM - 8:30 PM</span>
+                        </li>
+                        <li class="schedule-item">
+                            <span class="schedule-day"><i class="fa-regular fa-calendar-check"></i> Sábados</span>
+                            <span class="schedule-time">8:00 AM – 2:00 PM</span>
+                        </li>
+                        <li class="schedule-item">
+                            <span class="schedule-day"><i class="fa-regular fa-calendar-xmark"></i> Domingos y Feriados</span>
+                            <span class="status-badge status-closed">Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <div class="info-card-icon">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="info-card-title">Ubicación y Servicios</h3>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">Punto central del campus</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.95rem;">
+                        <p><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Pabellón de Servicios Estudiantiles:</strong> Frente al patio central, primer nivel.</p>
+                        <p><i class="fa-solid fa-wallet" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Medios de pago aceptados:</strong> Yape, Plin, Tarjetas de Débito/Crédito Visa/Mastercard y Efectivo.</p>
+                        <p><i class="fa-solid fa-bookmark" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Reserva anticipada:</strong> Puedes separar tu menú con anticipación antes de las 12:00 PM para asegurar tu opción favorita.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner de Llamada a la Acción -->
+        <section class="container">
+            <div class="cta-banner">
+                <div class="cta-content">
+                    <h2>¿Listo para disfrutar de un buen almuerzo hoy?</h2>
+                    <p>Revisa la programación del menú diario o realiza tu pedido con anticipación para evitar demoras en tu descanso entre clases.</p>
+                    <div class="cta-buttons">
+                        <a href="menu.html" class="btn btn-accent btn-lg">
+                            <i class="fa-solid fa-calendar-week"></i> Consultar Menú Semanal
+                        </a>
+                        <a href="contacto.html" class="btn btn-outline btn-lg" style="color: white; border-color: white;">
+                            <i class="fa-solid fa-paper-plane"></i> Contactar / Separar Pedido
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de Página (Footer) -->
+    <footer>
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-about">
+                        <div class="logo" style="margin-bottom: 1rem;">
+                            <div class="logo-icon-wrapper">
+                                <img src="img/icon.png" alt="Logo Cafetín UTP">
+                            </div>
+                            <div class="logo-text">
+                                <h1 style="color: white; font-size: 1.25rem;">Cafetín UTP</h1>
+                                <span class="logo-tagline" style="color: #94a3b8;">Servicios Universitarios</span>
+                            </div>
+                        </div>
+                        <p>Plataforma informativa para la difusión diaria de menús y platos del cafetín institucional para la comunidad universitaria de la UTP.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Navegación</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Inicio</a></li>
+                            <li><a href="menu.html"><i class="fa-solid fa-chevron-right"></i> Menú del Día</a></li>
+                            <li><a href="platos.html"><i class="fa-solid fa-chevron-right"></i> Platos a la Carta</a></li>
+                            <li><a href="contacto.html"><i class="fa-solid fa-chevron-right"></i> Contacto y Reservas</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Horarios</h4>
+                        <div class="footer-contact-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong>Lunes a Viernes</strong>
+                                <p style="margin: 0; font-size: 0.85rem;">8:00 AM - 8:30 PM</p>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div>
+                                <strong>Sábados</strong>
+                                <p style="margin: 0; font-size: 0.85rem;">8:00 AM - 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-col-title">Contacto Rápido</h4>
+                        <div class="footer-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Campus Filial | Pabellón Central</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Atención por WhatsApp para pedidos</span>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <a href="contacto.html" class="btn btn-primary btn-sm" style="width: 100%;">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Consulta
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Cafetín UTP - Proyecto de Ingeniería de Sistemas e Informática.</p>
+                <p>Desarrollado con estándares web modernos y diseño responsive.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Principal -->
+    <script src="js/main.js"></script>
+</body>
+</html>
