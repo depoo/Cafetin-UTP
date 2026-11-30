@@ -1420,7 +1420,12 @@ textarea.form-control {
 }
 
 select.form-control {
+    padding-left: 1rem;
     cursor: pointer;
+}
+
+.form-row.single-col {
+    grid-template-columns: 1fr;
 }
 
 /* Tarjetas de Información de Contacto / Campus */

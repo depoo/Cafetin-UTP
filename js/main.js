@@ -294,9 +294,9 @@ function openConfirmationModal(data) {
                 <div class="confirm-summary">
                     <div><strong>Código:</strong> ${data.codigo}</div>
                     <div><strong>Solicitud:</strong> ${data.tipoTexto}</div>
-                    <div><strong>Pago:</strong> ${data.pagoTexto}</div>
+                    ${data.esPedido ? `<div><strong>Pago:</strong> ${data.pagoTexto}</div>` : ""}
                     <div><strong>Detalle:</strong> ${data.mensaje}</div>
-                    <div><strong>Hora de recojo:</strong> ${data.hora}</div>
+                    ${data.esPedido ? `<div><strong>Hora de recojo:</strong> ${data.hora}</div>` : ""}
                 </div>
                 <button type="button" class="btn btn-primary" id="okModalBtn" style="width:100%; margin-top: 1.25rem;">
                     Entendido
@@ -348,9 +348,13 @@ function initContactForm() {
         mensaje: document.getElementById("mensaje")
     };
 
+    const solicitudRow = document.getElementById("solicitudRow");
+    const pagoGroup = document.getElementById("pagoGroup");
     const horaGroup = document.getElementById("horaGroup");
     const horaHint = document.getElementById("horaHint");
     const toastAlert = document.getElementById("toastAlert");
+    const mensajeLabel = document.querySelector('label[for="mensaje"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
 
     // Prellenar si viene desde el modal de platos.html
     const params = new URLSearchParams(window.location.search);
@@ -362,32 +366,53 @@ function initContactForm() {
         fields.mensaje.value = `Deseo pedir: ${cantidad}x ${plato}${total ? ` (Total estimado: S/ ${total})` : ""}.`;
     }
 
-    // Mostrar/ocultar campo de hora y ajustar horario según tipo de solicitud (onchange)
-    function updateHoraField() {
-        if (!horaGroup || !fields.hora) return;
+    // Mostrar/ocultar hora y método de pago según tipo de solicitud (onchange)
+    function updateFormByType() {
         const tipo = fields.tipo.value;
+        const isNonOrder = tipo === "consulta" || tipo === "sugerencia";
 
-        if (tipo === "consulta" || tipo === "sugerencia") {
-            horaGroup.style.display = "none";
-            fields.hora.value = "";
-            showFieldFeedback(fields.hora, "");
-            fields.hora.classList.remove("is-valid", "is-invalid");
-        } else if (tipo === "pedido-carta") {
-            horaGroup.style.display = "block";
-            fields.hora.min = "08:00";
-            fields.hora.max = "20:30";
-            if (horaHint) horaHint.textContent = "Platos a la carta disponibles de 8:00 AM a 8:30 PM.";
+        if (pagoGroup) pagoGroup.style.display = isNonOrder ? "none" : "block";
+        if (fields.pago) fields.pago.disabled = isNonOrder;
+        if (solicitudRow) solicitudRow.classList.toggle("single-col", isNonOrder);
+
+        if (horaGroup && fields.hora) {
+            if (isNonOrder) {
+                horaGroup.style.display = "none";
+                fields.hora.value = "";
+                showFieldFeedback(fields.hora, "");
+                fields.hora.classList.remove("is-valid", "is-invalid");
+            } else if (tipo === "pedido-carta") {
+                horaGroup.style.display = "block";
+                fields.hora.min = "08:00";
+                fields.hora.max = "20:30";
+                if (horaHint) horaHint.textContent = "Platos a la carta disponibles de 8:00 AM a 8:30 PM.";
+            } else {
+                // reserva-menu o pedido-grupal
+                horaGroup.style.display = "block";
+                fields.hora.min = "12:00";
+                fields.hora.max = "15:30";
+                if (horaHint) horaHint.textContent = "Horario de almuerzos (Menú del Día): 12:00 PM a 3:30 PM.";
+            }
+        }
+
+        // Adaptar etiquetas y botón según el contexto de la solicitud
+        if (tipo === "consulta") {
+            if (mensajeLabel) mensajeLabel.textContent = "Tu Consulta:";
+            fields.mensaje.placeholder = "Escribe tu pregunta sobre platos, ingredientes, disponibilidad o precios...";
+            if (submitBtn) submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Consulta';
+        } else if (tipo === "sugerencia") {
+            if (mensajeLabel) mensajeLabel.textContent = "Tu Sugerencia o Reclamo:";
+            fields.mensaje.placeholder = "Cuéntanos tu experiencia, sugerencia o reclamo para poder ayudarte...";
+            if (submitBtn) submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar Sugerencia / Reclamo';
         } else {
-            // reserva-menu o pedido-grupal
-            horaGroup.style.display = "block";
-            fields.hora.min = "12:00";
-            fields.hora.max = "15:30";
-            if (horaHint) horaHint.textContent = "Horario de almuerzos (Menú del Día): 12:00 PM a 3:30 PM.";
+            if (mensajeLabel) mensajeLabel.textContent = "Detalle de tu Pedido o Mensaje:";
+            fields.mensaje.placeholder = "Especifica qué plato deseas (Ej: 1 Menú del día: Entrada Causa + Segundo Seco de Pollo con Chicha) o cualquier observación...";
+            if (submitBtn) submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Confirmar y Enviar Solicitud';
         }
     }
 
-    fields.tipo.onchange = updateHoraField;
-    updateHoraField();
+    fields.tipo.onchange = updateFormByType;
+    updateFormByType();
 
     // Nota dinámica según método de pago (onchange)
     const paymentHint = document.createElement("small");
@@ -481,12 +506,16 @@ function initContactForm() {
             return;
         }
 
+        const tipoActual = fields.tipo.value;
+        const esPedido = tipoActual !== "consulta" && tipoActual !== "sugerencia";
+
         const summaryData = {
             nombre: fields.nombre.value.trim(),
             codigo: fields.codigo.value.trim().toUpperCase(),
             tipoTexto: fields.tipo.options[fields.tipo.selectedIndex].text,
-            pagoTexto: fields.pago.options[fields.pago.selectedIndex].text,
-            hora: fields.hora.value || "No aplica",
+            esPedido,
+            pagoTexto: esPedido ? fields.pago.options[fields.pago.selectedIndex].text : "No aplica",
+            hora: esPedido ? (fields.hora.value || "Por confirmar") : "No aplica",
             mensaje: fields.mensaje.value.trim()
         };
 
@@ -494,7 +523,7 @@ function initContactForm() {
         openConfirmationModal(summaryData);
 
         form.reset();
-        updateHoraField();
+        updateFormByType();
         updatePaymentHint();
         form.querySelectorAll(".form-control").forEach((el) => {
             el.classList.remove("is-valid", "is-invalid");
