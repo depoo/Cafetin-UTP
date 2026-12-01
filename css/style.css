@@ -192,16 +192,17 @@ header {
 }
 
 .logo-icon-wrapper {
-    width: 44px;
-    height: 44px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    border-radius: var(--radius-sm);
+    width: 46px;
+    height: 46px;
+    background: #ffffff;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 10px rgba(183, 28, 28, 0.25);
+    box-shadow: var(--shadow-xs);
     overflow: hidden;
-    padding: 5px;
+    padding: 2px;
 }
 
 .logo-icon-wrapper img {
@@ -352,32 +353,33 @@ header {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
     color: var(--text-white);
-    box-shadow: 0 4px 14px rgba(183, 28, 28, 0.3);
+    box-shadow: 0 4px 14px rgba(30, 27, 75, 0.28);
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #d32f2f, var(--primary));
+    background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(183, 28, 28, 0.4);
+    box-shadow: 0 6px 20px rgba(49, 46, 129, 0.36);
     color: var(--text-white);
 }
 
 .btn-primary:active {
     transform: translateY(0);
-    box-shadow: 0 2px 8px rgba(183, 28, 28, 0.3);
+    box-shadow: 0 2px 8px rgba(30, 27, 75, 0.25);
 }
 
 .btn-outline {
     background-color: transparent;
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: #312e81;
+    color: #1e1b4b;
 }
 
 .btn-outline:hover {
-    background-color: var(--primary-light);
-    color: var(--primary-dark);
+    background-color: #eef2ff;
+    border-color: #1e1b4b;
+    color: #1e1b4b;
     transform: translateY(-2px);
 }
 
@@ -414,7 +416,8 @@ header {
 .hero-section {
     padding: 4rem 0 3rem;
     position: relative;
-    background: radial-gradient(circle at top right, rgba(183, 28, 28, 0.05) 0%, transparent 60%);
+    background: radial-gradient(circle at top right, rgba(49, 46, 129, 0.08) 0%, transparent 55%),
+                radial-gradient(circle at bottom left, rgba(183, 28, 28, 0.04) 0%, transparent 50%);
 }
 
 .hero-grid {
@@ -432,19 +435,19 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: var(--primary-light);
-    color: var(--primary);
+    background-color: #eef2ff;
+    color: #312e81;
     font-weight: 700;
     font-size: 0.825rem;
     padding: 0.35rem 0.9rem;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(183, 28, 28, 0.15);
+    border: 1px solid rgba(49, 46, 129, 0.18);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 .badge-tag i {
-    color: var(--primary);
+    color: #4338ca;
 }
 
 .hero-title {
@@ -907,12 +910,43 @@ header {
    12. PÁGINA: MENÚ DEL DÍA (TABLA SEMANAL Y CARDS RESPONSIVAS)
    -------------------------------------------------------------------------- */
 .menu-page-header {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%);
     color: var(--text-white);
-    padding: 3rem 0;
+    padding: 3.25rem 0;
     text-align: center;
     margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--primary);
     box-shadow: var(--shadow-md);
+}
+
+.menu-page-header::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(183, 28, 28, 0.38) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.menu-page-header .container {
+    position: relative;
+    z-index: 1;
+}
+
+.menu-page-header .badge-tag {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(6px);
+}
+
+.menu-page-header .badge-tag i {
+    color: #fbbf24;
 }
 
 .menu-page-header h1 {
@@ -922,26 +956,40 @@ header {
 }
 
 .menu-page-header p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.1rem;
+    color: #cbd5e1;
+    font-size: 1.08rem;
     max-width: 650px;
     margin: 0 auto;
+}
+
+.menu-page-header .badge-tag {
+    background-color: rgba(15, 23, 42, 0.35) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(6px);
+}
+
+.menu-page-header .badge-tag i {
+    color: #fbbf24;
 }
 
 .menu-combo-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: var(--accent);
-    color: #78350f;
-    font-weight: 800;
-    padding: 0.4rem 1.2rem;
+    background-color: #ffffff;
+    color: var(--secondary);
+    font-weight: 700;
+    padding: 0.45rem 1.25rem;
     border-radius: var(--radius-pill);
     font-size: 0.9rem;
     margin-top: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
 }
 
+.menu-combo-badge i {
+    color: var(--primary);
+}
 .table-wrapper {
     background-color: var(--bg-surface);
     border-radius: var(--radius-md);
@@ -1957,23 +2005,24 @@ footer {
 
 /* Resaltado del menú de hoy */
 .menu-table tbody tr.today-highlight {
-    background-color: #fef2f2 !important;
-    outline: 2px solid var(--primary);
+    background-color: #ecfdf5 !important;
+    outline: 2px solid #10b981;
 }
 
 .today-pill {
-    background-color: var(--primary);
+    background-color: #059669;
     color: #ffffff;
     font-size: 0.68rem;
     font-weight: 700;
-    padding: 0.15rem 0.5rem;
+    padding: 0.15rem 0.55rem;
     border-radius: var(--radius-pill);
     margin-left: 0.35rem;
+    letter-spacing: 0.04em;
 }
 
 .today-card-highlight {
-    border: 2px solid var(--primary) !important;
-    box-shadow: var(--shadow-md) !important;
+    border: 2px solid #10b981 !important;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.18) !important;
 }
 
 /* Ventana Modal */
